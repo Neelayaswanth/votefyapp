@@ -263,6 +263,18 @@ export const SupportProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const validThreads = threads.filter(thread => thread.messages.length > 0);
         setAdminThreads(validThreads);
         
+        // Auto-select the first thread if activeThread is null or not in validThreads
+        if (validThreads.length > 0) {
+          const isActiveThreadValid = activeThread && validThreads.some(t => t.userId === activeThread.userId);
+          if (!isActiveThreadValid) {
+            console.debug("Auto-selecting first thread:", validThreads[0].userName);
+            setActiveThread(validThreads[0]);
+          }
+        }
+        
+        // Debug logging to help with future troubleshooting
+        console.debug(`Loaded ${validThreads.length} admin threads`);
+        
         // Calculate total unread messages
         const totalUnread = validThreads.reduce((sum, thread) => sum + thread.unreadCount, 0);
         setUnreadMessagesCount(totalUnread);
