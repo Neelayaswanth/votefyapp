@@ -20,7 +20,7 @@ export function ChatWindow() {
   
   // Only scroll to bottom on initial load and when sending new messages
   useEffect(() => {
-    // Mark messages as read when thread is viewed
+    // Defensive check: Mark messages as read only when activeThread exists
     if (activeThread && activeThread.unreadCount > 0) {
       markThreadAsRead(activeThread.userId);
     }

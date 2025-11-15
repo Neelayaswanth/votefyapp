@@ -36,7 +36,8 @@ export function ThreadList({ onRefresh, refreshing }: ThreadListProps) {
   const readThreads = sortedThreads.filter(thread => thread.unreadCount === 0);
 
   const handleThreadClick = (thread: typeof activeThread) => {
-    console.log("Setting active thread:", thread);
+    // Log thread selection for debugging
+    console.log("Thread clicked - setting active thread:", thread?.userName);
     setActiveThread(thread);
     // Mark thread as read when opened
     if (thread && thread.unreadCount > 0) {
